@@ -28,7 +28,7 @@ browser.webRequest.onBeforeRequest.addListener(
             delete modifiedBody.playerAds;
             delete modifiedBody.adSlots;
             delete modifiedBody.adBreakHeartbeatParams;
-            console.log('[MSANTE] Mod:', modifiedBody);
+            console.log('[MSANTE] adPlacements:', modifiedBody.adPlacements);
             filter.write(encoder.encode(JSON.stringify(modifiedBody)));
             filter.close(); // Must close, otherwise the request remains suspended
         };

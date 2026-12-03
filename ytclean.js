@@ -1,8 +1,12 @@
 console.log('[MSANTE] Loading YTClean...');
 
+
 function inject_button() {
     if (document.body.querySelector('#clean-shits')) 
         document.body.querySelector('#clean-shits').remove();
+    if (document.body.querySelector('a#logo')) {
+        document.body.querySelector('a#logo').onclick = inject_button;
+    }
     if (!document.body.querySelector('#scroll-container')) return false;
 
     const clean_shits = function() {
@@ -45,7 +49,7 @@ function inject_button() {
     img.style.top = '1px';
     
     bt.appendChild(img);
-    document.body.querySelector('#scroll-container').before(bt);
+    document.body.querySelector('#filter').before(bt);
     
     // Clean shits if already are shits
     clean_shits();
@@ -103,3 +107,4 @@ if (inject_button()) {
 }
 
 console.log('[MSANTE] YTClean loaded!');
+

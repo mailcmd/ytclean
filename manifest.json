@@ -17,19 +17,30 @@
     "host_permissions": [
         "*://*.youtube.com/*"
     ],
+    "web_accessible_resources": [
+      {
+        "resources": ["before_start.js"],
+        "matches": ["*://*.youtube.com/*"]
+      }
+    ],
     "permissions": [
         "webRequest",
         "webRequestBlocking",
         "webRequestFilterResponse"
     ],
-    "content_scripts": [{
-        "matches": [
-            "*://*.youtube.com/*"
-        ],
-        "js": ["ytclean.js"],
-        "run_at": "document_idle"
-    }],
-    "background": {
+    "content_scripts": [
+        {
+            "matches": ["*://*.youtube.com/*"],
+            "js": ["inject.js"],
+            "run_at": "document_start"
+        },
+        {
+            "matches": ["*://*.youtube.com/*"],
+            "js": ["ytclean.js"],
+            "run_at": "document_idle"
+        }
+    ],
+    "__background": {
         "scripts": ["background.js"]
     }
 }
