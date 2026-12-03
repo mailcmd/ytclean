@@ -1,0 +1,35 @@
+{
+    "manifest_version": 3,
+    "name": "YTClean",
+    "version": "1.0",
+    "description": "Clean shits for youtube page",
+    "icons": {
+        "48": "ytclean-48.png"
+    },
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "ytclean@msante.com",
+            "data_collection_permissions": {
+                "required": ["none"]
+            }
+        }
+    },
+    "host_permissions": [
+        "*://*.youtube.com/*"
+    ],
+    "permissions": [
+        "webRequest",
+        "webRequestBlocking",
+        "webRequestFilterResponse"
+    ],
+    "content_scripts": [{
+        "matches": [
+            "*://*.youtube.com/*"
+        ],
+        "js": ["ytclean.js"],
+        "run_at": "document_idle"
+    }],
+    "background": {
+        "scripts": ["background.js"]
+    }
+}
