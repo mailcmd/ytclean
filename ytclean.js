@@ -1,18 +1,5 @@
 console.log('[MSANTE] Loading YTClean...');
 
-function force_visible(element) {
-    let current = element;
-    while (current) {
-        const style = window.getComputedStyle(current);
-        if (style.display === 'none') {
-            // Use 'revert' to restore the browser's default display value for the element
-            // For example, div restores to block, span restores to inline
-            current.style.display = 'revert';
-        }
-        current = current.parentElement;
-    }
-}
-
 function inject_button() {
     if (document.body.querySelector('#clean-shits'))
         document.body.querySelector('#clean-shits').remove();
@@ -22,6 +9,7 @@ function inject_button() {
     if (!document.body.querySelector('#scroll-container')) return false;
 
     const clean_shits = function() {
+        const scroll = document.scrollingElement.scrollTop;
         document.body.querySelectorAll('ytd-rich-item-renderer:has(ytd-ad-slot-renderer)')
             .forEach(n => n.remove());
         document.body.querySelectorAll('#masthead-ad:has(ytd-ad-slot-renderer)')
@@ -37,7 +25,8 @@ function inject_button() {
             document.body.querySelector('#player-ads').remove();
         if (document.body.querySelector('#dismissible'))
             document.body.querySelector('#dismissible').remove();
-            
+        
+        document.scrollingElement.scrollTop = scroll;
         console.log('[MSANTE] Shits purged!');
     };
 
@@ -141,15 +130,6 @@ if (inject_button()) {
 }
 
 setInterval(()=>{
-    // const sbs = document.querySelectorAll('.ytp-skip-ad-button');
-    // console.log('[MSANTE] SKIP buttons', sbs);
-    // if (sbs.length > 0) {
-    //     sbs.forEach( b => {
-    //         console.log('[MSANTE] Movie player, showing SKIP...');
-    //         force_visible(b);
-    //     });
-    // }
-    //console.log('[MSANTE] ADS', document.querySelector('.video-ads'), document.querySelector('.video-ads').checkVisibility());
     const ads = document.querySelector('.video-ads');
     if (ads && ads.checkVisibility()) {
         console.log('[MSANTE] Skipping ADS');
