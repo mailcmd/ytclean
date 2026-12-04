@@ -6,7 +6,7 @@ function inject_button() {
     if (document.body.querySelector('a#logo')) {
         document.body.querySelector('a#logo').onclick = inject_button;
     }
-    if (!document.body.querySelector('#scroll-container')) return false;
+    if (!document.body.querySelector('#filter')) return false;
 
     const clean_shits = function() {
         const scroll = document.scrollingElement.scrollTop;
@@ -106,6 +106,9 @@ function inject_button() {
     //     });
     // };
     // set_observer_3();
+    
+    document.body.clean_shits = clean_shits;
+    console.log('[MSANTE] Injected ytclean code!');
     return true;
 }
 
