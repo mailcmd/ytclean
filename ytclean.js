@@ -1,8 +1,20 @@
 console.log('[MSANTE] Loading YTClean...');
 
+function force_visible(element) {
+    let current = element;
+    while (current) {
+        const style = window.getComputedStyle(current);
+        if (style.display === 'none') {
+            // Use 'revert' to restore the browser's default display value for the element
+            // For example, div restores to block, span restores to inline
+            current.style.display = 'revert';
+        }
+        current = current.parentElement;
+    }
+}
 
 function inject_button() {
-    if (document.body.querySelector('#clean-shits')) 
+    if (document.body.querySelector('#clean-shits'))
         document.body.querySelector('#clean-shits').remove();
     if (document.body.querySelector('a#logo')) {
         document.body.querySelector('a#logo').onclick = inject_button;
@@ -11,15 +23,15 @@ function inject_button() {
 
     const clean_shits = function() {
         document.body.querySelectorAll('ytd-rich-item-renderer:has(ytd-ad-slot-renderer)')
-            .forEach(n => n.remove()); 
+            .forEach(n => n.remove());
         document.body.querySelectorAll('#masthead-ad:has(ytd-ad-slot-renderer)')
-            .forEach(n => n.remove()); 
+            .forEach(n => n.remove());
         document.body.querySelectorAll('ytd-ad-slot-renderer')
-            .forEach(n => n.remove()); 
+            .forEach(n => n.remove());
         document.body.querySelectorAll('ytd-rich-section-renderer')
-            .forEach(n => n.remove()); 
+            .forEach(n => n.remove());
         document.body.querySelectorAll('ytd-engagement-panel-section-list-renderer')
-            .forEach(n => n.remove()); 
+            .forEach(n => n.remove());
             
         if (document.body.querySelector('#player-ads'))
             document.body.querySelector('#player-ads').remove();
@@ -68,7 +80,7 @@ function inject_button() {
     };
     set_observer_1();
 
-    // set related (player) observer
+    // set related (show video) observer
     const observer_2 = new MutationObserver(() => {
         observer_2.disconnect();
         clean_shits();
@@ -81,9 +93,31 @@ function inject_button() {
         });
     };
     set_observer_2();
-
-    console.log('[MSANTE]', clean_shits);
-    return true; 
+    
+    // set related (player) observer
+    // const observer_3 = new MutationObserver(() => {
+    //     observer_3.disconnect();
+    //     const ads = document.querySelector('.video-ads');
+    //     console.log('[MSANTE] Movie player changed!', ads, ads.checkVisibility());
+    //     if (ads) {
+    //         console.log('[MSANTE] Movie player, HACKING...');
+    //         const v = document.querySelector('#movie_player').querySelector('video');
+    //         const sbs = document.querySelectorAll('.ytp-skip-ad-button');
+    //         sbs.forEach( b => { b.style.display = 'block'; });
+    //         v.fastSeek(1000);
+    //         setTimeout(()=>v.fastSeek(1), 1000);
+    //     }
+    //     console.log('[MSANTE] Reactivating set_observer_3');
+    //     set_observer_3();
+    // });
+    // const set_observer_3 = function() {
+    //     observer_3.observe(document.body.querySelector('#movie_player'), {
+    //         childList: true,
+    //         subtree: false
+    //     });
+    // };
+    // set_observer_3();
+    return true;
 }
 
 
@@ -105,6 +139,24 @@ observer.observe(document.documentElement, {
 if (inject_button()) {
     observer.disconnect();
 }
+
+setInterval(()=>{
+    // const sbs = document.querySelectorAll('.ytp-skip-ad-button');
+    // console.log('[MSANTE] SKIP buttons', sbs);
+    // if (sbs.length > 0) {
+    //     sbs.forEach( b => {
+    //         console.log('[MSANTE] Movie player, showing SKIP...');
+    //         force_visible(b);
+    //     });
+    // }
+    //console.log('[MSANTE] ADS', document.querySelector('.video-ads'), document.querySelector('.video-ads').checkVisibility());
+    const ads = document.querySelector('.video-ads');
+    if (ads && ads.checkVisibility()) {
+        console.log('[MSANTE] Skipping ADS');
+        const v = document.querySelector('#movie_player').querySelector('video');
+        v.fastSeek(v.duration);
+    }
+}, 500);
 
 console.log('[MSANTE] YTClean loaded!');
 
